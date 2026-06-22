@@ -25,7 +25,7 @@ impl WebAdaptor {
 
         // Configure standard options for reliable scraping
         let config = builder
-            .no_sandbox()
+            .new_headless_mode()
             .build()
             .map_err(|e| anyhow::anyhow!("Failed to build browser config: {}", e))?;
 
