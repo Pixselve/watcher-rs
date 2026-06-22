@@ -10,6 +10,10 @@ pub struct ApiAdaptor {
 }
 
 impl Adaptor for ApiAdaptor {
+    fn name(&self) -> &str {
+        &self.name
+    }
+
     fn check(&self, snapshot_folder: PathBuf) -> anyhow::Result<Option<String>> {
         let body = reqwest::blocking::get(&self.url)
             .context("Failed to fetch api")?
